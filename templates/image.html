@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Image Pose Prediction</h2>
+<form method="POST" enctype="multipart/form-data">
+    <input type="file" name="file" accept="image/*" required>
+    <button type="submit" class="btn">Predict Pose</button>
+</form>
+
+{% if pose %}
+<div class="result-box">
+    <h3>Prediction Result</h3>
+    <p><strong>Pose:</strong> {{ pose }}</p>
+    <p><strong>Confidence:</strong> {{ confidence }}</p>
+    <p><strong>Expert Tip:</strong> {{ feedback }}</p>
+</div>
+{% endif %}
+{% endblock %}

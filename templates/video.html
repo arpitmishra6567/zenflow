@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Video Pose Prediction</h2>
+<form method="POST" enctype="multipart/form-data">
+    <input type="file" name="file" accept="video/*" required>
+    <button type="submit" class="btn">Predict Pose</button>
+</form>
+<p><small>Note: Video processing might take a few moments as frames are extracted and analyzed.</small></p>
+
+{% if pose %}
+<div class="result-box">
+    <h3>Prediction Result</h3>
+    <p><strong>Overall Pose:</strong> {{ pose }}</p>
+    <p><strong>Average Confidence:</strong> {{ confidence }}</p>
+    <p><strong>Expert Tip:</strong> {{ feedback }}</p>
+</div>
+{% endif %}
+{% endblock %}

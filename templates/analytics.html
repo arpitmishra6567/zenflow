@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Prediction Analytics</h2>
+<p>Overview of historical prediction data and aggregate metrics.</p>
+
+{% if stats %}
+<div class="stats-box">
+    <ul>
+        <li><strong>Total Predictions Made:</strong> {{ stats.total_predictions }}</li>
+        <li><strong>Most Frequent Pose:</strong> {{ stats.most_frequent_pose }}</li>
+        <li><strong>Average Confidence:</strong> {{ stats.average_confidence }}</li>
+    </ul>
+</div>
+{% else %}
+<p>No analytics data available yet. Make some predictions to generate logs!</p>
+{% endif %}
+{% endblock %}
